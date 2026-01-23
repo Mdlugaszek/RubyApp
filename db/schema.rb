@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_23_124311) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_23_151603) do
   create_table "comments", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -19,6 +19,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_23_124311) do
     t.integer "user_id", null: false
     t.index ["forum_thread_id"], name: "index_comments_on_forum_thread_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
+  create_table "comments_users", force: :cascade do |t|
+    t.integer "comment_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["comment_id"], name: "index_comments_users_on_comment_id"
+    t.index ["user_id", "comment_id"], name: "index_comments_users_on_user_id_and_comment_id", unique: true
+    t.index ["user_id"], name: "index_comments_users_on_user_id"
   end
 
   create_table "forum_threads", force: :cascade do |t|
@@ -50,5 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_23_124311) do
 
   add_foreign_key "comments", "forum_threads"
   add_foreign_key "comments", "users"
+  add_foreign_key "comments_users", "comments"
+  add_foreign_key "comments_users", "users"
   add_foreign_key "forum_threads", "users"
 end

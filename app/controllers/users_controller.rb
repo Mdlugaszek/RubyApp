@@ -8,7 +8,7 @@ class UsersController < ApplicationController
 
     if @user.save
       session[:user_id] = @user.id
-      redirect_to root_path, notice: "Account created"
+      redirect_to root_path, notice: "Konto utworzone"
     else
       render :new, status: :unprocessable_entity
     end
@@ -21,18 +21,18 @@ class UsersController < ApplicationController
       current_user
     end
 
-    redirect_to login_path, alert: "Please log in" unless @user
+    redirect_to login_path, alert: "Proszę się zalogować" unless @user
   end
 
   def following
-    @title = "Following"
+    @title = "Obserwowani"
     @user  = User.find(params[:id])
     @users = @user.following
     render 'show_follow'
   end
 
   def followers
-    @title = "Followers"
+    @title = "Obserwujący"
     @user  = User.find(params[:id])
     @users = @user.followers
     render 'show_follow'

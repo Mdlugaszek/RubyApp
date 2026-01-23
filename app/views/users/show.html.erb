@@ -7,30 +7,28 @@
 </div>
 
 <div class="grid gap-8 md:grid-cols-2">
-  <!-- Threads Section -->
   <div>
-    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Threads Created</h2>
+    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Utworzone wątki</h2>
     <% if @user.forum_threads.any? %>
       <div class="space-y-4">
         <% @user.forum_threads.each do |thread| %>
           <div class="bg-zinc-900 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 transition">
             <%= link_to thread.title, forum_thread_path(thread), class: "text-lg font-medium text-blue-400 hover:underline block" %>
             <span class="text-xs text-zinc-500">
-              Created on <%= thread.created_at.strftime("%b %d, %Y at %I:%M %p") %>
+              Utworzono <%= thread.created_at.strftime("%b %d, %Y at %I:%M %p") %>
             </span>
           </div>
         <% end %>
       </div>
     <% else %>
       <div class="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800 text-center text-zinc-500 italic">
-        No threads created yet.
+        Nie utworzono jeszcze żadnych wątków.
       </div>
     <% end %>
   </div>
 
-  <!-- Comments Section -->
   <div>
-    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Recent Comments</h2>
+    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Ostatnie komentarze</h2>
     <% if @user.comments.any? %>
       <div class="space-y-4">
         <% @user.comments.includes(:forum_thread).each do |comment| %>
@@ -54,14 +52,54 @@
       </div>
     <% else %>
       <div class="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800 text-center text-zinc-500 italic">
-        No comments posted yet.
+        Nie dodano jeszcze żadnych komentarzy.
       </div>
     <% end %>
   </div>
 </div>
 
+<div class="mt-8">
+  <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Polubione komentarze</h2>
+  <% if @user.liked_comments.any? %>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <% @user.liked_comments.includes(:user, :forum_thread).each do |comment| %>
+        <div class="bg-zinc-900 p-4 rounded-lg border border-zinc-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2 text-xs">
+              <%= link_to comment.user.display_name, user_path(comment.user), class: "font-bold text-blue-400 hover:underline" %>
+              <span class="text-zinc-500">
+                <%= comment.created_at.strftime("%b %d, %Y") %>
+              </span>
+            </div>
+            
+            <div class="text-zinc-300 text-sm mb-3 italic">
+              "<%= truncate(comment.body, length: 100) %>"
+            </div>
+          </div>
+
+          <div class="mt-auto pt-3 border-t border-zinc-800 flex justify-between items-center">
+            <span class="text-[10px] text-zinc-500">
+              W wątku: <%= link_to truncate(comment.forum_thread.title, length: 20), forum_thread_path(comment.forum_thread), class: "text-zinc-400 hover:text-white" %>
+            </span>
+            <div class="flex items-center gap-1 text-[10px] text-blue-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 fill-current" viewBox="0 0 20 20">
+                <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4l-1.4 1.866a2 2 0 00-.8 1.4z" />
+              </svg>
+              <span>Polubione</span>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800 text-center text-zinc-500 italic">
+      Nie polubiono jeszcze żadnych komentarzy.
+    </div>
+  <% end %>
+</div>
+
 <% if @user == current_user %>
   <p class="mt-6">
-    <%= button_to "Log out", logout_path, method: :delete, class: "bg-red-600 text-white px-4 py-2 rounded" %>
+    <%= button_to "Wyloguj", logout_path, method: :delete, class: "bg-red-600 text-white px-4 py-2 rounded" %>
   </p>
 <% end %>

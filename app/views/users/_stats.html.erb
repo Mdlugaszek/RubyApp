@@ -4,12 +4,12 @@
     <strong id="following" class="text-white">
       <%= @user.following.count %>
     </strong>
-    following
+    Obserwowani
   <% end %>
   <%= link_to followers_user_path(@user), class: "hover:text-white transition" do %>
     <strong id="followers" class="text-white">
       <%= @user.followers.count %>
     </strong>
-    followers
+    Obserwujący
   <% end %>
 </div>
