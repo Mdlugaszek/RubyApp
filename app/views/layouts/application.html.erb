@@ -31,6 +31,12 @@
                 <%= current_user.display_name %>
               </span>
 
+              <% if current_user.admin? %>
+                <%= link_to "Panel Admina",
+                      admin_root_path,
+                      class: "text-blue-400 font-medium hover:text-blue-300 transition" %>
+              <% end %>
+
               <%= link_to "Profil",
                     profile_path,
                     class: "text-zinc-400 hover:text-zinc-200 transition" %>
