@@ -1,0 +1,15 @@
+<% @user ||= current_user %>
+<div class="flex gap-4 text-zinc-400 text-sm mb-4">
+  <%= link_to following_user_path(@user), class: "hover:text-white transition" do %>
+    <strong id="following" class="text-white">
+      <%= @user.following.count %>
+    </strong>
+    following
+  <% end %>
+  <%= link_to followers_user_path(@user), class: "hover:text-white transition" do %>
+    <strong id="followers" class="text-white">
+      <%= @user.followers.count %>
+    </strong>
+    followers
+  <% end %>
+</div>

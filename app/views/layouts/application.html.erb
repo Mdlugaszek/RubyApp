@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Forum</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-zinc-950 text-zinc-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="border-b border-zinc-800 bg-zinc-900">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex h-16 items-center justify-between">
+
+          <!-- Brand / Navigation -->
+          <div class="flex items-center gap-6">
+            <%= link_to "Forum",
+                  root_path,
+                  class: "text-lg font-semibold tracking-wide hover:text-white" %>
+
+            <%= link_to "Threads",
+                  root_path,
+                  class: "text-sm text-zinc-400 hover:text-zinc-200 transition" %>
+          </div>
+
+          <!-- Auth -->
+          <div class="flex items-center gap-4 text-sm">
+            <% if logged_in? %>
+              <span class="hidden sm:inline text-zinc-400">
+                <%= current_user.display_name %>
+              </span>
+
+              <%= link_to "Profile",
+                    profile_path,
+                    class: "text-zinc-400 hover:text-zinc-200 transition" %>
+
+              <%= button_to "Log out",
+                    logout_path,
+                    method: :delete,
+                    form_class: "inline",
+                    class: "rounded-md border border-zinc-700 px-3 py-1 text-zinc-300 hover:bg-zinc-800 hover:text-white transition" %>
+            <% else %>
+              <%= link_to "Log in",
+                    login_path,
+                    class: "text-zinc-400 hover:text-zinc-200 transition" %>
+
+              <%= link_to "Sign up",
+                    signup_path,
+                    class: "rounded-md bg-zinc-100 px-3 py-1 text-zinc-900 hover:bg-white transition" %>
+            <% end %>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page content -->
+    <main class="max-w-4xl mx-auto px-6 py-10">
+      <%= yield %>
+    </main>
+
+  </body>
+</html>

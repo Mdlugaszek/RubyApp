@@ -1,0 +1,25 @@
+<h1 class="text-2xl font-bold mb-6">Register</h1>
+
+<%= form_with model: @user, class: "space-y-4" do |f| %>
+  <div>
+    <%= f.label :login %>
+    <%= f.text_field :login, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <div>
+    <%= f.label :display_name %>
+    <%= f.text_field :display_name, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <div>
+    <%= f.label :password %>
+    <%= f.password_field :password, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %>
+    <%= f.password_field :password_confirmation, class: "w-full border p-2 rounded" %>
+  </div>
+
+  <%= f.submit "Create account", class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+<% end %>

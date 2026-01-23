@@ -1,0 +1,35 @@
+<h1 class="text-3xl font-bold mb-8 text-white"><%= @title %></h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+  <aside class="md:col-span-1">
+    <div class="bg-zinc-900 p-6 rounded-lg border border-zinc-800">
+      <h2 class="text-xl font-bold text-white mb-2"><%= @user.display_name %></h2>
+      <p class="text-zinc-400 mb-4">@<%= @user.login %></p>
+      
+      <%= render 'stats' %>
+    </div>
+  </aside>
+
+  <div class="md:col-span-2">
+    <h3 class="text-xl font-semibold text-white mb-4">Users</h3>
+    <% if @users.any? %>
+      <ul class="space-y-4">
+        <% @users.each do |user| %>
+          <li class="bg-zinc-900 p-4 rounded-lg border border-zinc-800 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 bg-zinc-700 rounded-full flex items-center justify-center text-white font-bold">
+                 <%= user.display_name[0].upcase %>
+              </div>
+              <div>
+                <%= link_to user.display_name, user, class: "text-lg font-medium text-blue-400 hover:underline" %>
+                <p class="text-xs text-zinc-500">@<%= user.login %></p>
+              </div>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-zinc-500 italic">No users found.</p>
+    <% end %>
+  </div>
+</div>

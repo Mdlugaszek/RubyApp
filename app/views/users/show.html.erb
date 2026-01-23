@@ -1,0 +1,67 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-white"><%= @user.display_name %></h1>
+  <p class="text-zinc-400 mb-4">@<%= @user.login %></p>
+  
+  <%= render 'stats' %>
+  <%= render 'follow_form' %>
+</div>
+
+<div class="grid gap-8 md:grid-cols-2">
+  <!-- Threads Section -->
+  <div>
+    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Threads Created</h2>
+    <% if @user.forum_threads.any? %>
+      <div class="space-y-4">
+        <% @user.forum_threads.each do |thread| %>
+          <div class="bg-zinc-900 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 transition">
+            <%= link_to thread.title, forum_thread_path(thread), class: "text-lg font-medium text-blue-400 hover:underline block" %>
+            <span class="text-xs text-zinc-500">
+              Created on <%= thread.created_at.strftime("%b %d, %Y at %I:%M %p") %>
+            </span>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800 text-center text-zinc-500 italic">
+        No threads created yet.
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Comments Section -->
+  <div>
+    <h2 class="text-xl font-semibold text-zinc-100 mb-4 border-b border-zinc-800 pb-2">Recent Comments</h2>
+    <% if @user.comments.any? %>
+      <div class="space-y-4">
+        <% @user.comments.includes(:forum_thread).each do |comment| %>
+          <div class="bg-zinc-900 p-4 rounded-lg border border-zinc-800">
+            <div class="flex items-center gap-4 mb-2 text-sm">
+              <span class="font-bold text-white"><%= @user.display_name %></span>
+              <span class="text-zinc-500 text-xs">
+                <%= comment.created_at.strftime("%b %d, %Y at %I:%M %p") %>
+              </span>
+            </div>
+            
+            <div class="text-zinc-300 mb-3">
+              <%= truncate(comment.body, length: 150) %>
+            </div>
+
+            <div class="text-xs text-zinc-500">
+              On thread: <%= link_to comment.forum_thread.title, forum_thread_path(comment.forum_thread), class: "text-blue-400 hover:underline" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800 text-center text-zinc-500 italic">
+        No comments posted yet.
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<% if @user == current_user %>
+  <p class="mt-6">
+    <%= button_to "Log out", logout_path, method: :delete, class: "bg-red-600 text-white px-4 py-2 rounded" %>
+  </p>
+<% end %>
