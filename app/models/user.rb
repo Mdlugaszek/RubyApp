@@ -7,11 +7,12 @@ class User < ApplicationRecord
   validates :login, presence: true, uniqueness: true
   validates :display_name, presence: true
 
-  # Follows
   has_many :active_relationships, class_name: "Relationship",
                                   foreign_key: "follower_id",
                                   dependent: :destroy
   has_many :following, through: :active_relationships, source: :followed
+
+  has_and_belongs_to_many :liked_comments, class_name: "Comment", join_table: "comments_users"
 
   has_many :passive_relationships, class_name: "Relationship",
                                   foreign_key: "followed_id",

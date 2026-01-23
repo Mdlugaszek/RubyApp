@@ -3,12 +3,12 @@
   <% if current_user.following?(@user) %>
     <%= form_with(model: current_user.active_relationships.find_by(followed_id: @user.id),
                   html: { method: :delete }, local: true) do |f| %>
-      <%= f.submit "Unfollow", class: "w-full bg-zinc-800 text-zinc-300 border border-zinc-700 hover:bg-zinc-700 hover:text-white px-4 py-2 rounded transition cursor-pointer" %>
+      <%= f.submit "Przestań Obserwować", class: "w-full bg-zinc-800 text-zinc-300 border border-zinc-700 hover:bg-zinc-700 hover:text-white px-4 py-2 rounded transition cursor-pointer" %>
     <% end %>
   <% else %>
     <%= form_with(model: current_user.active_relationships.build, local: true) do |f| %>
       <div><%= hidden_field_tag :followed_id, @user.id %></div>
-      <%= f.submit "Follow", class: "w-full bg-blue-600 text-white hover:bg-blue-500 px-4 py-2 rounded transition cursor-pointer" %>
+      <%= f.submit "Obserwuj", class: "w-full bg-blue-600 text-white hover:bg-blue-500 px-4 py-2 rounded transition cursor-pointer" %>
     <% end %>
   <% end %>
   </div>
