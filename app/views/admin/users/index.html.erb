@@ -1,0 +1,35 @@
+<%= turbo_frame_tag :admin_content do %>
+  <section>
+    <h2 class="text-xl font-semibold text-white mb-6">Zarządzanie Użytkownikami</h2>
+    <div class="bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-zinc-800/50 text-zinc-400 text-xs uppercase tracking-wider">
+          <tr>
+            <th class="px-6 py-4 font-semibold">Użytkownik</th>
+            <th class="px-6 py-4 font-semibold">Login</th>
+            <th class="px-6 py-4 font-semibold">Data dołączenia</th>
+            <th class="px-6 py-4 font-semibold">Akcje</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          <% @users.each do |user| %>
+            <tr class="hover:bg-zinc-800/30 transition">
+              <td class="px-6 py-4 text-sm font-medium text-white"><%= user.display_name %></td>
+              <td class="px-6 py-4 text-sm text-zinc-400">@<%= user.login %></td>
+              <td class="px-6 py-4 text-sm text-zinc-500"><%= user.created_at.strftime("%b %d, %Y") %></td>
+              <td class="px-6 py-4 text-sm">
+                <% if user != current_user && !user.forum_threads.any? %>
+                  <%= button_to "Usuń", admin_user_path(user), method: :delete, data: { confirm: "Czy na pewno?" }, class: "text-red-400 hover:text-red-300 transition font-medium" %>
+                <% elsif user == current_user %>
+                  <span class="text-zinc-600">Ty</span>
+                <% else %>
+                  <span class="text-zinc-600 font-normal italic text-xs" title="Użytkownik posiada wątki">Zablokowany (wątki)</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% end %>

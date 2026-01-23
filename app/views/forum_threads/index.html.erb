@@ -2,63 +2,68 @@
   Forum
 </h1>
 
-<section class="mb-10">
-  <h2 class="text-lg font-medium mb-4 text-zinc-300">
-    Stwórz nową rozmowę
-  </h2>
+<%= turbo_frame_tag :forum_threads_list do %>
+  <section class="mb-10">
+    <h2 class="text-lg font-medium mb-4 text-zinc-300">
+      Stwórz nową rozmowę
+    </h2>
 
-  <%= form_with model: @forum_thread, local: true, class: "space-y-5" do |f| %>
-    <div>
-      <%= f.label :Tytuł, class: "block text-sm text-zinc-400 mb-1" %>
-      <%= f.text_field :title,
-            class: "w-full rounded-md bg-zinc-900 border border-zinc-800 px-3 py-2
-                    text-zinc-100 placeholder-zinc-500
-                    focus:outline-none focus:ring-2 focus:ring-zinc-700" %>
-    </div>
+    <%= form_with model: @forum_thread, local: true, class: "space-y-5" do |f| %>
+      <div>
+        <%= f.label :Tytuł, class: "block text-sm text-zinc-400 mb-1" %>
+        <%= f.text_field :title,
+              placeholder: "Tytuł wątku...",
+              class: "w-full rounded-md bg-zinc-900 border border-zinc-800 px-3 py-2
+                      text-zinc-100 placeholder-zinc-500
+                      focus:outline-none focus:ring-2 focus:ring-zinc-700 transition" %>
+      </div>
 
-    <div>
-      <%= f.label :Temat, class: "block text-sm text-zinc-400 mb-1" %>
-      <%= f.text_field :topic,
-            class: "w-full rounded-md bg-zinc-900 border border-zinc-800 px-3 py-2
-                    text-zinc-100 placeholder-zinc-500
-                    focus:outline-none focus:ring-2 focus:ring-zinc-700" %>
-    </div>
+      <div>
+        <%= f.label :Temat, class: "block text-sm text-zinc-400 mb-1" %>
+        <%= f.text_field :topic,
+              placeholder: "Np. Gry, Filmy...",
+              class: "w-full rounded-md bg-zinc-900 border border-zinc-800 px-3 py-2
+                      text-zinc-100 placeholder-zinc-500
+                      focus:outline-none focus:ring-2 focus:ring-zinc-700 transition" %>
+      </div>
 
-    <%= f.submit "Stwórz Rozmowę",
-          class: "inline-flex items-center rounded-md bg-zinc-100 px-4 py-2
-                  text-sm font-medium text-zinc-900
-                  hover:bg-white transition" %>
-  <% end %>
-</section>
-
-<section>
-  <h2 class="text-lg font-medium mb-4 text-zinc-300">
-    Wszystkie Rozmowy
-  </h2>
-
-  <ul class="space-y-4">
-    <% @forum_threads.each do |thread| %>
-      <li class="rounded-lg border border-zinc-800 bg-zinc-900 p-4 hover:bg-zinc-800 transition">
-        <h3 class="text-lg font-medium mb-1">
-          <%= link_to thread.title,
-                forum_thread_path(thread),
-                class: "text-zinc-100 hover:underline" %>
-        </h3>
-
-        <p class="text-sm text-zinc-400">
-          <span class="mr-2">
-            Temat: <%= thread.topic %>
-          </span>
-          ·
-          <span class="ml-2 mr-2">
-            Autor: <%= link_to thread.user.display_name, user_path(thread.user), class: "hover:text-white transition" %>
-          </span>
-          ·
-          <span class="ml-2">
-            Utworzono: <%= thread.created_at.strftime("%b %d, %Y at %I:%M %p") %>
-          </span>
-        </p>
-      </li>
+      <%= f.submit "Stwórz Rozmowę",
+            class: "inline-flex items-center rounded-md bg-zinc-100 px-4 py-2
+                    text-sm font-medium text-zinc-900
+                    hover:bg-white transition cursor-pointer" %>
     <% end %>
-  </ul>
-</section>
+  </section>
+
+  <section>
+    <h2 class="text-lg font-medium mb-4 text-zinc-300">
+      Wszystkie Rozmowy
+    </h2>
+
+    <ul class="space-y-4">
+      <% @forum_threads.each do |thread| %>
+        <li class="rounded-lg border border-zinc-800 bg-zinc-900 p-4 hover:bg-zinc-800 transition">
+          <h3 class="text-lg font-medium mb-1">
+            <%= link_to thread.title,
+                  forum_thread_path(thread),
+                  data: { turbo_frame: "_top" },
+                  class: "text-zinc-100 hover:underline" %>
+          </h3>
+
+          <p class="text-sm text-zinc-400">
+            <span class="mr-2">
+              Temat: <%= thread.topic %>
+            </span>
+            ·
+            <span class="ml-2 mr-2">
+              Autor: <%= link_to thread.user.display_name, user_path(thread.user), data: { turbo_frame: "_top" }, class: "hover:text-white transition" %>
+            </span>
+            ·
+            <span class="ml-2">
+              Utworzono: <%= thread.created_at.strftime("%b %d, %Y at %I:%M %p") %>
+            </span>
+          </p>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

@@ -26,4 +26,11 @@ Rails.application.routes.draw do
   end
 
   resources :comment_likes, only: [:create, :destroy]
+
+  namespace :admin do
+    root to: "dashboard#index"
+    resources :users, only: [:index, :destroy]
+    resources :forum_threads, only: [:index, :destroy]
+    resources :comments, only: [:index, :destroy]
+  end
 end
